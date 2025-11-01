@@ -125,4 +125,4 @@ Apache 2.0 (following Caravel)
 
 ## Author
 
-[Your Name]
+[Mojo Jojo]
