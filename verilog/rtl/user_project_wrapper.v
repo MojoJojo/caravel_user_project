@@ -81,42 +81,36 @@ module user_project_wrapper #(
 /*--------------------------------------*/
 /* User project is instantiated  here   */
 /*--------------------------------------*/
+// Instantiate Microwatt
+wire [7:0] microwatt_status;
 
-user_proj_example mprj (
-`ifdef USE_POWER_PINS
-	.vccd1(vccd1),	// User area 1 1.8V power
-	.vssd1(vssd1),	// User area 1 digital ground
-`endif
-
-    .wb_clk_i(wb_clk_i),
-    .wb_rst_i(wb_rst_i),
-
-    // MGMT SoC Wishbone Slave
-
-    .wbs_cyc_i(wbs_cyc_i),
-    .wbs_stb_i(wbs_stb_i),
-    .wbs_we_i(wbs_we_i),
-    .wbs_sel_i(wbs_sel_i),
-    .wbs_adr_i(wbs_adr_i),
-    .wbs_dat_i(wbs_dat_i),
-    .wbs_ack_o(wbs_ack_o),
-    .wbs_dat_o(wbs_dat_o),
-
-    // Logic Analyzer
-
-    .la_data_in(la_data_in),
-    .la_data_out(la_data_out),
-    .la_oenb (la_oenb),
-
-    // IO Pads
-
-    .io_in ({io_in[37:30],io_in[7:0]}),
-    .io_out({io_out[37:30],io_out[7:0]}),
-    .io_oeb({io_oeb[37:30],io_oeb[7:0]}),
-
-    // IRQ
-    .irq(user_irq)
+    microwatt_tiny microwatt_inst (
+        .clk(wb_clk_i),
+        .rst(wb_rst_i),
+        
+        // Wishbone interface
+        .wb_adr_i(wbs_adr_i),
+        .wb_dat_i(wbs_dat_i),
+        .wb_dat_o(wbs_dat_o),
+        .wb_sel_i(wbs_sel_i),
+        .wb_cyc_i(wbs_cyc_i),
+        .wb_stb_i(wbs_stb_i),
+        .wb_we_i(wbs_we_i),
+        .wb_ack_o(wbs_ack_o),
+        .status_o(microwatt_status)
+        
 );
+    // Connect status to Logic Analyzer for debugging
+    assign la_data_out[7:0] = microwatt_status;
+    assign la_data_out[127:8] = 120'd0;
+    
+    // Connect status to GPIO for visibility
+    assign io_out[7:0] = microwatt_status;
+    assign io_out[`MPRJ_IO_PADS-1:8] = {(`MPRJ_IO_PADS-8){1'b0}};
+    assign io_oeb = {`MPRJ_IO_PADS{1'b0}};  // All outputs
+    
+    // Unused
+    assign user_irq = 3'b000;
 
 endmodule	// user_project_wrapper
 

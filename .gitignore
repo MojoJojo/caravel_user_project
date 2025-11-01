@@ -1,14 +1,14 @@
-/.idea/
-/precheck_results/
-*/tmp
-*/*/tmp
-*.hex*
-*.lst
+# Build artifacts
+*.vvp
 *.vcd
-*.gtkw
-/env
-/venv
-/caravel
-/dependencies
-/mgmt_core_wrapper
-/logs
+*.hex
+*.elf
+*.log
+*.out
+
+# Caravel (use submodule instead)
+caravel/
+
+# Toolchains
+riscv*/
+*.tar.gz

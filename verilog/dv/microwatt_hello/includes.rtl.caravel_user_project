@@ -1,0 +1,5 @@
+-I$(CARAVEL_ROOT)/verilog/rtl
+-I$(CARAVEL_ROOT)/verilog/dv/caravel
+-I$(USER_PROJECT_VERILOG)/rtl
+$(USER_PROJECT_VERILOG)/rtl/user_project_wrapper.v
+$(USER_PROJECT_VERILOG)/rtl/microwatt/microwatt_tiny.v
